@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- Halaman utama MyMoney: struktur saja, tampilan ada di style.css dan logika di script.js -->
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <!-- Viewport wajib ada supaya tampilan pas di layar HP -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyMoney - Catatan Uang Harian</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Bagian judul aplikasi -->
+  <header class="app-header">
+    <h1>MyMoney</h1>
+    <p>Catat pemasukan dan pengeluaran harianmu di sini.</p>
+  </header>
+
+  <main class="container">
+
+    <!-- Ringkasan: total pemasukan, total pengeluaran, dan sisa saldo -->
+    <section class="summary" aria-label="Ringkasan keuangan">
+      <article class="summary-card">
+        <h2>Total Pemasukan</h2>
+        <p id="total-pemasukan" class="summary-value pemasukan">Rp 0</p>
+      </article>
+      <article class="summary-card">
+        <h2>Total Pengeluaran</h2>
+        <p id="total-pengeluaran" class="summary-value pengeluaran">Rp 0</p>
+      </article>
+      <article class="summary-card summary-saldo">
+        <h2>Sisa Saldo</h2>
+        <p id="sisa-saldo" class="summary-value">Rp 0</p>
+      </article>
+    </section>
+
+    <!-- Area utama: form di kiri, riwayat di kanan (saat layar laptop) -->
+    <div class="layout">
+
+      <!-- Formulir tambah transaksi -->
+      <section class="card" aria-labelledby="judul-form">
+        <h2 id="judul-form">Tambah Transaksi</h2>
+
+        <form id="form-transaksi" novalidate>
+          <div class="field">
+            <label for="keterangan">Keterangan</label>
+            <input type="text" id="keterangan" name="keterangan"
+                   placeholder="Contoh: Makan siang" maxlength="60" required>
+          </div>
+
+          <div class="field">
+            <label for="nominal">Nominal (Rp)</label>
+            <input type="number" id="nominal" name="nominal"
+                   placeholder="Contoh: 15000" min="1" step="1" inputmode="numeric" required>
+          </div>
+
+          <div class="field">
+            <label for="jenis">Jenis</label>
+            <select id="jenis" name="jenis" required>
+              <option value="pemasukan">Pemasukan</option>
+              <option value="pengeluaran" selected>Pengeluaran</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="tanggal">Tanggal</label>
+            <input type="date" id="tanggal" name="tanggal" required>
+          </div>
+
+          <!-- Pesan error muncul di sini kalau isian belum benar -->
+          <p id="pesan-error" class="pesan-error" role="alert" hidden></p>
+
+          <button type="submit" class="btn btn-primary">Simpan Transaksi</button>
+        </form>
+      </section>
+
+      <!-- Tabel riwayat transaksi -->
+      <section class="card" aria-labelledby="judul-riwayat">
+        <h2 id="judul-riwayat">Riwayat Transaksi</h2>
+
+        <!-- Pembungkus ini membuat tabel bisa digeser ke samping di layar sempit -->
+        <div class="tabel-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Tanggal</th>
+                <th scope="col">Keterangan</th>
+                <th scope="col">Jenis</th>
+                <th scope="col" class="kanan">Nominal</th>
+                <th scope="col"><span class="sr-only">Aksi</span></th>
+              </tr>
+            </thead>
+            <tbody id="daftar-transaksi">
+              <!-- Baris transaksi diisi oleh script.js -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>Data tersimpan di browser ini, jadi tidak hilang saat halaman dimuat ulang.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
